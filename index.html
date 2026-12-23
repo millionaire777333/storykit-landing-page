@@ -1,13 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StoryKit — Figurinhas prontas, faceis e rápidas de usar para Stories com presença</title>
-<meta name="description" content="Transforme Stories simples em publicações com mais presença usando figurinhas prontas, recursos visuais e elementos criativos do StoryKit.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="StoryKit — mais de 14 mil figurinhas prontas para Stories profissionais em minutos, sem precisar ser designer.">
+<link rel="icon" href="data:,">
+<title>StoryKit — Stories profissionais em minutos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#0b0b0d; --card:#121214; --line:rgba(255,255,255,.09);
+  --text:#ffffff; --muted:#b8b8bf; --faint:#8a8a93;
+  --pink:#ff7fae; --pink2:#f4518b; --pink-soft:rgba(255,127,174,.13);
+  --green:#22b14c; --green2:#179a3e;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px);
+}
+img{display:block;max-width:100%;height:auto;object-fit:contain}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{position:relative}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:34px 0 54px; text-align:center; overflow:hidden;
+  background:
+    radial-gradient(720px 420px at 50% -120px, rgba(244,81,139,.20), transparent 65%),
+    radial-gradient(520px 340px at 88% 30%, rgba(255,127,174,.08), transparent 65%),
+    linear-gradient(180deg,#0a0a0c 0%,var(--bg) 78%);
+}
+.logo{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--pink);display:inline-flex;align-items:center;gap:7px}
+.logo svg{width:20px;height:20px;fill:var(--pink);transform:translateY(1px)}
+.hero h1{
+  margin:22px auto 0; max-width:860px;
+  font-size:clamp(34px,6.4vw,64px); line-height:1.06; font-weight:800; letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.hero h1 .hl{color:var(--pink);white-space:nowrap}
+.hero .sub{margin:18px auto 0;max-width:620px;color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.5;font-weight:500}
+.hero .sub strong{color:#fff;font-weight:700}
+
+.trio{
+  margin:34px auto 0; max-width:780px;
+  display:grid; grid-template-columns:1fr 1.12fr 1fr; gap:14px; align-items:end;
+}
+.trio figure{position:relative;cursor:zoom-in}
+.trio img{
+  width:100%; height:auto; aspect-ratio:640/1137; object-fit:cover; border-radius:18px;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 24px 50px rgba(0,0,0,.55);
+}
+.trio figure.mid{transform:translateY(-14px)}
+.trio figure.mid img{border-color:rgba(255,127,174,.45);box-shadow:0 30px 70px rgba(244,81,139,.22),0 24px 50px rgba(0,0,0,.6)}
+.trio figcaption{
+  position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
+  background:rgba(5,5,5,.72); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.16); color:#fff;
+  font-size:12px; font-weight:700; letter-spacing:.02em;
+  padding:7px 13px; border-radius:999px; white-space:nowrap;
+}
+.trio-hint{margin-top:16px;color:var(--faint);font-size:13px;font-weight:600}
+.trio-hint .hand{font-family:"Caveat",cursive;font-size:20px;color:var(--pink);font-weight:700}
+
+.price-block{margin-top:30px}
+.price-from{color:var(--faint);font-size:16px;font-weight:600}
+.price-from s{color:#c9c9d1}
+.price{font-size:clamp(52px,9vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.price small{font-size:.42em;font-weight:700;letter-spacing:0;vertical-align:.55em;margin-right:2px}
+.price-alt{color:var(--muted);font-size:15px;font-weight:600;margin-top:4px}
+
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:min(560px,100%); margin:22px auto 0; min-height:62px; padding:16px 24px;
+  background:linear-gradient(180deg,#27c254,var(--green2));
+  color:#fff; font-size:clamp(17px,2.6vw,20px); font-weight:800; letter-spacing:-.01em;
+  border-radius:14px; box-shadow:0 14px 34px rgba(34,177,76,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(34,177,76,.42), inset 0 1px 0 rgba(255,255,255,.25)}
+.cta:active{transform:translateY(0)}
+.cta svg{width:20px;height:20px;flex:none}
+.trust{
+  margin-top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px;
+  color:var(--muted); font-size:14px; font-weight:600;
+}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:16px;height:16px;stroke:var(--pink);flex:none}
+
+/* ---------- SECTIONS ---------- */
+.sec{padding:72px 0}
+.sec.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.kicker{
+  display:inline-block; color:var(--pink); background:var(--pink-soft);
+  border:1px solid rgba(255,127,174,.3); border-radius:999px;
+  font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  padding:8px 15px;
+}
+.sec h2{margin-top:18px;font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+.sec h2 .hl{color:var(--pink)}
+.sec .lead{margin-top:14px;color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;font-weight:500}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+
+/* prova social */
+.proof-img{
+  margin:36px auto 0; width:min(560px,100%); height:auto; aspect-ratio:920/1076; object-fit:contain;
+  border-radius:24px; border:1px solid var(--line);
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+}
+
+/* benefícios */
+.benefits{margin-top:44px;display:grid;gap:0;border-top:1px solid var(--line)}
+.benefit{
+  display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--line);text-align:left;
+}
+.benefit .num{
+  font-size:15px;font-weight:800;color:var(--pink);
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,127,174,.4);background:var(--pink-soft);
+  display:grid;place-items:center;
+}
+.benefit h3{font-size:21px;font-weight:800;letter-spacing:-.015em}
+.benefit p{margin-top:7px;color:var(--muted);font-size:16px;line-height:1.6;font-weight:500;max-width:640px}
+@media(min-width:860px){
+  .benefits{grid-template-columns:repeat(3,1fr);border-top:0;gap:36px}
+  .benefit{grid-template-columns:1fr;border-bottom:0;border-top:1px solid var(--line);padding:30px 0 0}
+}
+
+/* incluso */
+.included-grid{margin-top:44px;display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.included-grid{grid-template-columns:1fr 1.05fr;gap:56px}}
+.phones{width:min(480px,100%);height:auto;aspect-ratio:900/1125;object-fit:contain;align-self:center;justify-self:center;margin-inline:auto;filter:drop-shadow(0 34px 60px rgba(0,0,0,.6))}
+.included-list{display:grid;gap:14px;text-align:left}
+.included-item{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+}
+.included-item.main{border-color:rgba(255,127,174,.45);background:linear-gradient(135deg,rgba(244,81,139,.16),rgba(244,81,139,.04))}
+.included-item .tag{
+  flex:none;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--pink);
+  border:1px solid rgba(255,127,174,.4);border-radius:999px;padding:6px 10px;margin-top:2px;white-space:nowrap;
+}
+.included-item h3{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.included-item p{margin-top:5px;color:var(--muted);font-size:15px;line-height:1.55;font-weight:500}
+
+/* galeria nichos */
+.gallery{margin-top:48px}
+.gallery h3{font-size:22px;font-weight:800;letter-spacing:-.015em;text-align:center}
+.gallery .g-sub{margin-top:8px;text-align:center;color:var(--muted);font-size:15px;font-weight:500}
+.g-grid{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g-grid figure{position:relative;cursor:zoom-in}
+.g-grid img{width:100%;height:auto;aspect-ratio:640/1137;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.12)}
+.g-grid figcaption{
+  position:absolute;left:5px;bottom:8px;right:5px;text-align:center;
+  background:rgba(5,5,5,.72);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;
+  font-size:11px;font-weight:700;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media(min-width:860px){.g-grid{grid-template-columns:repeat(6,1fr);gap:14px}}
+
+/* como funciona */
+.steps{margin-top:44px;display:grid;gap:28px;text-align:left}
+.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.step .n{
+  width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+  background:var(--pink-soft);border:1px solid rgba(255,127,174,.4);
+  color:var(--pink);font-size:22px;font-weight:800;
+}
+.step h3{font-size:19px;font-weight:800}
+.step p{margin-top:6px;color:var(--muted);font-size:15.5px;line-height:1.6;font-weight:500}
+@media(min-width:860px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:36px}
+  .step{grid-template-columns:1fr}
+}
+
+/* garantia */
+.guarantee{
+  display:grid;gap:30px;align-items:center;text-align:center;
+  background:linear-gradient(160deg,#141114,#0b0b0d 60%);
+  border:1px solid rgba(255,127,174,.28);border-radius:28px;padding:44px 28px;
+}
+.guarantee img{width:190px;height:auto;aspect-ratio:1/1;object-fit:contain;align-self:center;justify-self:center;margin-inline:auto;border-radius:50%}
+.guarantee h2{margin-top:0}
+.guarantee p{margin:14px auto 0;color:var(--muted);font-size:16.5px;line-height:1.65;max-width:560px;font-weight:500}
+.guarantee p strong{color:#fff}
+@media(min-width:860px){
+  .guarantee{grid-template-columns:240px 1fr;text-align:left;padding:52px 56px}
+  .guarantee p{margin-inline:0}
+}
+
+/* FAQ */
+.faq{margin:40px auto 0;max-width:760px;display:grid;gap:12px;text-align:left}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq summary{
+  list-style:none;cursor:pointer;min-height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;font-size:16.5px;font-weight:700;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s ease}
+.faq summary .chev svg{width:13px;height:13px;stroke:var(--pink)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .a{padding:0 22px 20px;color:var(--muted);font-size:15.5px;line-height:1.65;font-weight:500}
+
+/* fechamento */
+.final{
+  padding:84px 0 70px;text-align:center;overflow:hidden;
+  background:radial-gradient(680px 400px at 50% 0%,rgba(244,81,139,.18),transparent 65%),var(--bg2);
+  border-top:1px solid var(--line);
+}
+.final .hand{font-family:"Caveat",cursive;font-size:30px;color:var(--pink);font-weight:700}
+.final h2{margin-top:10px;font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+footer{padding:30px 0 10px;text-align:center;color:var(--faint);font-size:13px;font-weight:600;line-height:1.7}
+footer .logo{font-size:19px}
+
+/* barra fixa */
+.sticky{
+  position:fixed;left:12px;right:12px;z-index:40;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);
+  display:flex;align-items:center;gap:14px;
+  background:rgba(16,16,19,.92);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  padding:12px 12px 12px 20px;box-shadow:0 20px 50px rgba(0,0,0,.6);
+  transform:translateY(140%);transition:transform .35s ease;
+}
+.sticky.show{transform:translateY(0)}
+.sticky .p{line-height:1.15}
+.sticky .p b{font-size:21px;font-weight:800;letter-spacing:-.02em;display:block}
+.sticky .p span{font-size:12px;color:var(--muted);font-weight:600}
+.sticky a{
+  margin-left:auto;flex:none;min-height:52px;display:flex;align-items:center;
+  background:linear-gradient(180deg,#27c254,var(--green2));color:#fff;
+  font-weight:800;font-size:16px;border-radius:12px;padding:14px 22px;
+  box-shadow:0 10px 26px rgba(34,177,76,.35);
+}
+@media(min-width:860px){.sticky{left:50%;right:auto;transform:translate(-50%,160%);width:min(640px,calc(100% - 40px))}.sticky.show{transform:translate(-50%,0)}}
+
+/* lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:60;display:none;place-items:center;
+  background:rgba(0,0,0,.92);padding:22px;
+}
+.lightbox.open{display:grid}
+.lightbox img{max-height:calc(100dvh - 110px);width:auto;height:auto;object-fit:contain;border-radius:18px;border:1px solid rgba(255,255,255,.2)}
+.lightbox .cap{margin-top:14px;text-align:center;color:#fff;font-weight:700;font-size:15px}
+.lightbox button{
+  position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;
+}
+
+/* reveal */
+.rv{opacity:1;transform:none}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .sticky{transition:none}
+}
+</style>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -22,881 +284,340 @@ fbq('init', '1592655525701847');
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
-<style>
-  :root{
-    --cream:#FBF6F0;
-    --cream-deep:#F4EBE0;
-    --plum:#37162F;
-    --plum-soft:#5A2C4D;
-    --rose:#E2557A;
-    --rose-deep:#C63F63;
-    --gold:#CDA054;
-    --ink:#241220;
-    --paper:#FFFDFB;
-    --line: rgba(55,22,47,0.12);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  #checkout-principal{scroll-margin-top:80px;}
-  body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Work Sans', sans-serif;
-    font-size:17px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  img{max-width:100%; display:block;}
-  h1,h2,h3,h4{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    margin:0;
-    color:var(--plum);
-  }
-  a{color:inherit;}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
-  .narrow{max-width:720px; margin:0 auto; padding:0 24px;}
-
-  /* Buttons */
-  .btn{
-    display:inline-block;
-    background:linear-gradient(90deg, #00C96B 0%, #7DDF57 100%);
-    color:#fff;
-    font-family:'Work Sans', sans-serif;
-    font-weight:600;
-    font-size:17px;
-    padding:18px 36px;
-    border-radius:100px;
-    text-decoration:none;
-    box-shadow:0 10px 30px rgba(0,201,107,0.25), 0 0 18px rgba(125,223,87,0.18);
-    transition:transform .18s ease, box-shadow .18s ease;
-    border:none;
-    cursor:pointer;
-  }
-  .btn:hover{ transform:translateY(-2px); box-shadow:0 14px 34px rgba(0,201,107,0.32), 0 0 22px rgba(125,223,87,0.24); }
-  .btn-center{ text-align:center; margin:36px 0; }
-
-  /* Top ribbon */
-  .ribbon{
-    background:#FF3131;
-    color:var(--cream);
-    text-align:center;
-    padding:10px 16px;
-    font-size:13px;
-    letter-spacing:.03em;
-    font-weight:600;
-  }
-
-  /* Hero */
-  .hero{
-    background:#000;
-    color:#fff;
-    padding:64px 0 40px;
-    text-align:center;
-  }
-  .hero h1{
-    color:#fff;
-    font-size:clamp(32px, 5vw, 54px);
-    line-height:1.08;
-    letter-spacing:-0.01em;
-  }
-  .hero h1 .accent{
-    font-style:italic;
-    color:var(--rose-deep);
-  }
-  .hero p.lede{
-    max-width:620px;
-    margin:22px auto 0;
-    font-size:19px;
-    color:rgba(255,255,255,0.78);
-  }
-
-  /* Gallery strip */
-  .gallery{
-    display:grid;
-    grid-template-columns:repeat(6,1fr);
-    gap:10px;
-    margin:44px 0;
-  }
-  .gallery img{
-    width:100%;
-    aspect-ratio:9/16;
-    object-fit:cover;
-    border-radius:14px;
-    box-shadow:0 8px 20px rgba(55,22,47,0.12);
-  }
-  @media(max-width:760px){
-    .gallery{grid-template-columns:repeat(3,1fr);}
-  }
-
-  /* Promise band */
-  .promise{
-    text-align:center;
-    margin:56px 0;
-  }
-  .promise .big{
-    font-family:'Fraunces', serif;
-    font-size:clamp(24px,3.4vw,34px);
-    color:var(--plum);
-  }
-  .promise .big em{ color:var(--rose-deep); font-style:italic; }
-
-  /* Feature trio */
-  .trio{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:28px;
-    margin:48px 0;
-  }
-  .trio .card{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:28px 24px;
-  }
-  .trio .card .num{
-    font-family:'Fraunces', serif;
-    font-size:15px;
-    color:var(--gold);
-    margin-bottom:10px;
-    letter-spacing:.02em;
-  }
-  .trio .card h3{ font-size:20px; margin-bottom:8px; line-height:1.25;}
-  .trio .card p{ margin:0; color:var(--plum-soft); font-size:15px;}
-  .trio-single{
-    grid-template-columns:minmax(0,520px);
-    justify-content:center;
-    margin-top:32px;
-    margin-bottom:32px;
-  }
-  @media(max-width:760px){ .trio{grid-template-columns:1fr;} }
-
-  /* Steps section */
-  .section-title{
-    text-align:center;
-    font-size:clamp(26px,3.6vw,38px);
-    margin-bottom:8px;
-  }
-  .section-sub{
-    text-align:center;
-    color:var(--plum-soft);
-    max-width:520px;
-    margin:0 auto 40px;
-  }
-  .steps{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:32px;
-    counter-reset:step;
-  }
-  .step{ position:relative; padding-left:0; text-align:center;}
-  .step .circle{
-    width:52px;height:52px;border-radius:50%;
-    background:var(--plum);
-    color:var(--cream);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Fraunces', serif;
-    font-size:20px;
-    margin:0 auto 16px;
-  }
-  .step h3{ font-size:19px; margin-bottom:8px;}
-  .step p{ color:var(--plum-soft); font-size:15px; margin:0;}
-  @media(max-width:760px){ .steps{grid-template-columns:1fr; gap:36px;} }
-
-  /* Copy and paste demonstration */
-  .copy-demo-layout{
-    display:grid;
-    grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
-    align-items:center;
-    gap:48px;
-  }
-  .copy-demo-layout .section-title,
-  .copy-demo-layout .section-sub{ text-align:left; }
-  .copy-demo-layout .section-sub{ margin-left:0; }
-  .copy-demo-image{
-    width:100%;
-    max-width:520px;
-    height:auto;
-    display:block;
-    object-fit:contain;
-    margin:0 auto;
-  }
-  @media(max-width:820px){
-    .copy-demo-layout{ grid-template-columns:1fr; gap:32px; }
-    .copy-demo-layout .section-title,
-    .copy-demo-layout .section-sub{ text-align:center; }
-    .copy-demo-layout .section-sub{ margin-left:auto; }
-    .copy-demo-image{ max-width:100%; margin:0 auto; }
-  }
-
-  /* Continuous visual showcases */
-  .marquee-section{
-    margin:72px 0;
-    padding:56px 0 60px;
-    overflow:hidden;
-    background:var(--paper);
-  }
-  .marquee-section.dark{ background:#000; color:#fff; }
-  .marquee-section.dark .section-title{ color:#fff; }
-  .marquee-section.dark .section-sub{ color:rgba(255,255,255,.76); }
-  .marquee-track-wrap{ overflow:hidden; width:100%; }
-  .marquee-track{
-    display:flex;
-    width:max-content;
-    gap:18px;
-    animation:storykit-marquee 38s linear infinite;
-    will-change:transform;
-  }
-  .marquee-track.reverse{ animation-duration:46s; animation-direction:reverse; }
-  .marquee-item{
-    width:170px;
-    aspect-ratio:9/16;
-    flex:0 0 auto;
-    object-fit:cover;
-    border-radius:16px;
-    box-shadow:0 10px 24px rgba(55,22,47,.16);
-  }
-  .marquee-section.dark .marquee-item{ box-shadow:0 12px 28px rgba(0,0,0,.38); }
-  .marquee-track-wrap:hover .marquee-track{ animation-play-state:paused; }
-  @keyframes storykit-marquee{ from{ transform:translateX(0); } to{ transform:translateX(calc(-50% - 9px)); } }
-  @media(max-width:600px){
-    .marquee-section{ margin:56px 0; padding:42px 0 46px; }
-    .marquee-item{ width:126px; border-radius:12px; }
-    .marquee-track{ gap:14px; animation-duration:32s; }
-    .marquee-track.reverse{ animation-duration:38s; }
-  }
-  @media(prefers-reduced-motion:reduce){
-    .marquee-track,
-    .marquee-track.reverse{ animation:none; transform:none; }
-  }
-
-  /* Stickers preview grid */
-  .stickers-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
-    gap:14px;
-  }
-  .sticker-item{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:14px;
-    overflow:hidden;
-    text-align:center;
-  }
-  .sticker-item img{ width:100%; aspect-ratio:1/1; object-fit:cover;}
-  .sticker-item span{
-    display:block;
-    font-size:12.5px;
-    padding:8px 6px 12px;
-    color:var(--plum);
-    font-weight:600;
-  }
-
-  /* Before / After */
-  .style-showcase{
-    max-width:none;
-    background:#000;
-    color:#fff;
-    padding:64px max(24px, calc((100vw - 1080px) / 2 + 24px));
-  }
-  .style-showcase .section-title{ color:#fff; }
-  .style-showcase .section-sub{ color:rgba(255,255,255,0.76); }
-  .ba-strip{
-    display:flex;
-    gap:22px;
-    overflow-x:auto;
-    padding:8px 4px 24px;
-    scroll-snap-type:x mandatory;
-  }
-  .ba-pair{
-    flex:0 0 auto;
-    display:flex;
-    gap:12px;
-    scroll-snap-align:start;
-  }
-  .ba-card{ width:150px; text-align:center; }
-  .ba-card img{
-    width:150px; height:266px; object-fit:cover;
-    border-radius:12px;
-    border:1px solid var(--line);
-  }
-  .ba-card .tag{
-    display:inline-block;
-    margin-top:8px;
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:.04em;
-    padding:4px 12px;
-    border-radius:100px;
-  }
-  .ba-card.before .tag{ background:#EFE3E9; color:var(--plum-soft); }
-  .ba-card.after .tag{ background:var(--rose); color:#fff; }
-
-  /* Bonus section */
-  .bonus-band{
-    background:var(--plum);
-    color:var(--cream);
-    padding:64px 0;
-    margin:64px 0 0;
-  }
-  .bonus-band .section-title, .bonus-band .section-sub{ color:var(--cream); }
-  .bonus-band .section-sub{ color:#D8C4CF; }
-  .bonus-list{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:22px;
-    margin-top:36px;
-  }
-  .bonus-card{
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.14);
-    border-radius:18px;
-    padding:26px;
-  }
-  .bonus-card .tagline{
-    font-size:13px;
-    letter-spacing:.04em;
-    color:var(--gold);
-    font-weight:700;
-    margin-bottom:10px;
-  }
-  .bonus-card h3{ color:#fff; font-size:21px; margin-bottom:10px; line-height:1.25;}
-  .bonus-card p{ color:#E7D9E0; font-size:15px; margin:0 0 14px;}
-  .bonus-card .price{ font-size:14px; color:#C9B2C0; }
-  .bonus-card .price s{ opacity:.7; }
-  .bonus-card .price b{ color:#fff; }
-  @media(max-width:760px){ .bonus-list{grid-template-columns:1fr;} }
-
-  /* Niches */
-  .niche-cloud{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    justify-content:center;
-    margin-top:28px;
-  }
-  .niche-pill{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:100px;
-    padding:9px 18px;
-    font-size:14px;
-    color:var(--plum);
-    font-weight:500;
-  }
-
-  /* Testimonials */
-  .testimonial-strip{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-  }
-  .testimonial-strip img{
-    border-radius:16px;
-    border:1px solid var(--line);
-  }
-  .routine-card{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:24px;
-  }
-  .routine-card h3{ font-size:20px; margin-bottom:8px; }
-  .routine-card p{ margin:0; color:var(--plum-soft); font-size:15px; }
-  @media(max-width:760px){ .testimonial-strip{grid-template-columns:1fr;} }
-  .social-proof{ margin:72px auto 80px; text-align:center; }
-  .social-proof h2{ margin-bottom:10px; }
-  .social-proof p{ max-width:620px; margin:0 auto 28px; color:var(--plum-soft); }
-  .social-proof-image{ display:block; width:100%; max-width:860px; height:auto; margin:0 auto; border-radius:18px; box-shadow:0 14px 34px rgba(55,22,47,.16); }
-  @media(max-width:760px){ .social-proof{ margin:56px auto 64px; padding:0 18px; } .social-proof-image{ border-radius:14px; } }
-
-  /* Checklist / offer */
-  #oferta{
-    max-width:none;
-    background:#000000;
-    padding:64px 24px;
-  }
-  #oferta .offer{ margin:0 auto; }
-  .offer{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:24px;
-    padding:44px;
-    margin:64px auto;
-    max-width:640px;
-    text-align:center;
-  }
-  .offer h2{ font-size:26px; margin-bottom:22px;}
-  .check-list{
-    list-style:none;
-    padding:0; margin:0 0 30px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px 20px;
-    text-align:left;
-  }
-  .check-list li{
-    font-size:14.5px;
-    color:var(--plum-soft);
-    padding-left:26px;
-    position:relative;
-  }
-  .check-list li::before{
-    content:"✓";
-    position:absolute; left:0; top:0;
-    color:var(--rose-deep);
-    font-weight:700;
-  }
-  @media(max-width:520px){ .check-list{grid-template-columns:1fr;} }
-  .price-block{ margin:8px 0 26px; }
-  .price-block .old{
-    text-decoration:line-through;
-    color:var(--plum-soft);
-    font-size:16px;
-    display:block;
-  }
-  .price-block .installments{
-    display:flex;
-    align-items:baseline;
-    justify-content:center;
-    gap:8px;
-    font-family:'Fraunces', serif;
-    color:#00C96B;
-    margin:6px 0 2px;
-  }
-  .price-block .installments small{
-    font-size:22px;
-    font-family:'Work Sans',sans-serif;
-    font-weight:700;
-  }
-  .price-block .installments strong{ font-size:64px; line-height:1; }
-  .price-block .cash{ font-size:15px; color:var(--plum-soft); }
-  @media(max-width:520px){
-    .price-block .installments small{font-size:19px;}
-    .price-block .installments strong{font-size:52px;}
-  }
-
-  /* Guarantee */
-  .guarantee{
-    text-align:center;
-    background:#000000;
-    max-width:none;
-    margin:0;
-    padding:0 max(24px, calc((100% - 640px) / 2 + 24px)) 56px;
-    display:flow-root;
-  }
-  .guarantee .seal{
-    display:block;
-    width:140px;
-    height:140px;
-    object-fit:cover;
-    object-position:center;
-    border-radius:50%;
-    margin:0 auto 28px;
-  }
-  .guarantee h2{ font-size:24px; margin-bottom:12px; color:#F5F1EC; }
-  .guarantee p{ color:#D8D1C8; }
-  @media(max-width:760px){
-    .guarantee .seal{
-      width:115px;
-      height:115px;
-      margin-bottom:24px;
-    }
-  }
-
-  /* Author */
-  .author{
-    background:var(--cream-deep);
-    padding:64px 0;
-  }
-  .author-inner{
-    max-width:760px;
-    margin:0 auto;
-    padding:0 24px;
-    text-align:center;
-  }
-  .author .kicker{
-    font-size:13px; letter-spacing:.04em; font-weight:700;
-    color:var(--rose-deep); margin-bottom:10px;
-  }
-  .author h2{ font-size:26px; margin-bottom:18px;}
-  .author p{ color:var(--plum-soft); text-align:left; max-width:600px; margin:0 auto 14px;}
-
-  /* FAQ */
-  .faq{ max-width:720px; margin:64px auto; padding:0 24px; }
-  .faq-item{
-    border-bottom:1px solid var(--line);
-  }
-  .faq-item summary{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    padding:22px 4px 22px 0;
-    color:var(--plum);
-    cursor:pointer;
-    font-family:'Fraunces',serif;
-    font-size:18px;
-    font-weight:500;
-    line-height:1.35;
-    list-style:none;
-  }
-  .faq-item summary::-webkit-details-marker{ display:none; }
-  .faq-item summary::after{
-    content:"";
-    width:9px;
-    height:9px;
-    flex:0 0 auto;
-    border-right:2px solid var(--rose-deep);
-    border-bottom:2px solid var(--rose-deep);
-    transform:rotate(45deg);
-    transition:transform .2s ease, margin .2s ease;
-    margin:0 4px 5px 0;
-  }
-  .faq-item[open] summary::after{
-    transform:rotate(-135deg);
-    margin:6px 4px 0 0;
-  }
-  .faq-item p{
-    color:var(--plum-soft);
-    margin:0;
-    padding:0 36px 22px 0;
-    font-size:15px;
-  }
-  @media (prefers-reduced-motion:no-preference){
-    .faq-item[open] p{ animation:faq-reveal .2s ease both; }
-  }
-  @keyframes faq-reveal{
-    from{ opacity:0; transform:translateY(-4px); }
-    to{ opacity:1; transform:translateY(0); }
-  }
-  @media(max-width:520px){
-    .faq-item summary{ gap:14px; padding-right:0; }
-    .faq-item p{ padding-right:0; }
-  }
-
-  footer{
-    background:var(--plum);
-    color:#C9B2C0;
-    padding:40px 24px;
-    text-align:center;
-    font-size:13px;
-    line-height:1.7;
-  }
-  footer a{ color:var(--cream); text-decoration:underline; }
-  footer .legal{ max-width:640px; margin:16px auto 0; opacity:.75; }
-</style>
 </head>
 <body>
-<!-- Meta Pixel Code -->
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1592655525701847&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
-<!-- End Meta Pixel Code -->
 
-<div class="ribbon">ACESSO IMEDIATO + 4 RECURSOS EXTRAS PARA CRIAR COM MAIS INTENÇÃO</div>
-
-<header class="hero">
-  <div class="narrow">
-    <h1><span class="accent">14 mil figurinhas prontas</span> para transformar seus Stories em minutos — sem precisar ser designer</h1>
-    <p class="lede">Para divulgar seus produtos, serviços e promoções todos os dias, direto do celular. É só escolher, copiar e colar no seu Story.</p><p style="text-align:center;font-weight:700;">R$ 37,00 · pagamento único · acesso imediato · 4 bônus inclusos · garantia de 7 dias</p><p style="text-align:center;">Bônus: fontes exclusivas, prompts de legendas, calendário sazonal e guia de paletas de cores.</p>
-    <div class="btn-center">
-      <a class="btn" href="#checkout-principal">Quero minhas 14 mil figurinhas</a>
-    </div>
-  </div>
-
+<!-- 1 · PRIMEIRA TELA -->
+<header class="hero" id="topo">
   <div class="wrap">
-    <div class="gallery">
-      <img src="./public/images/storykit/story-proprio-01.png" alt="Exemplo de Story criado com o StoryKit">
-      <img src="./public/images/storykit/story-proprio-02.png" alt="Exemplo de Story criado com o StoryKit">
-      <img src="./public/images/storykit/story-proprio-03.png" alt="Exemplo de Story criado com o StoryKit">
-      <img src="./public/images/storykit/story-proprio-04.png" alt="Exemplo de Story criado com o StoryKit">
-      <img src="./public/images/storykit/story-proprio-05.png" alt="Exemplo de Story criado com o StoryKit">
-      <img src="./public/images/storykit/story-proprio-06.png" alt="Exemplo de Story criado com o StoryKit">
+    <span class="logo">StoryKit
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </span>
+    <h1>Stories profissionais <span class="hl">em minutos</span>, sem precisar ser designer.</h1>
+    <p class="sub">Mais de <strong>14 mil figurinhas prontas</strong> para divulgar seus produtos, serviços e promoções.</p>
+
+    <div class="trio">
+      <figure data-cap="Beleza e estética">
+        <img src="./public/images/storykit/story-proprio-05.png" alt="Exemplo de Story de sobrancelhas com figurinhas do StoryKit" width="640" height="1137">
+        <figcaption>Beleza</figcaption>
+      </figure>
+      <figure class="mid" data-cap="Alimentação e delivery">
+        <img src="./public/images/storykit/story-proprio-04.png" alt="Exemplo de Story de hamburgueria com figurinhas do StoryKit" width="640" height="1137">
+        <figcaption>Alimentação</figcaption>
+      </figure>
+      <figure data-cap="Rotina criativa e empreendedoras">
+        <img src="./public/images/storykit/story-proprio-06.png" alt="Exemplo de Story de rotina criativa com figurinhas do StoryKit" width="640" height="1137">
+        <figcaption>Criativa</figcaption>
+      </figure>
     </div>
+    <p class="trio-hint"><span class="hand">é só copiar e colar</span> &nbsp;·&nbsp; toque em um exemplo para ampliar</p>
+
+    <div class="price-block">
+      <p class="price-from">De <s>R$ 97,00</s> por apenas</p>
+      <p class="price"><small>R$</small>37,00</p>
+      <p class="price-alt">ou 5x de R$ 8,43</p>
+    </div>
+
+    <a class="cta" href="https://pay.kiwify.com.br/DGoQc9u" target="_blank" rel="noopener">
+      Quero minhas 14 mil figurinhas
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Pagamento único</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Acesso imediato</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia de 7 dias</span>
+    </p>
   </div>
 </header>
 
-<section class="marquee-section" aria-labelledby="marquee-title-1">
-  <div class="wrap">
-    <h2 class="section-title" id="marquee-title-1">Um acervo visual para cada ideia</h2>
-    <p class="section-sub">Escolha o elemento certo e dê acabamento ao conteúdo que você já quer publicar.</p>
-  </div>
-  <div class="marquee-track-wrap" aria-label="Galeria contínua de exemplos do StoryKit">
-    <div class="marquee-track">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-01.png" alt="Exemplo de Story do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-02.png" alt="Exemplo de Story do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-03.png" alt="Exemplo de Story do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-04.png" alt="Exemplo de Story do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-05.png" alt="Exemplo de Story do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-06.png" alt="Exemplo de Story do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-01.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-02.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-03.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-04.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-05.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-06.png" alt="" aria-hidden="true">
-    </div>
+<!-- 2 · PROVA SOCIAL -->
+<section class="sec">
+  <div class="wrap center rv">
+    <span class="kicker">Quem já usa</span>
+    <h2>Veja o que diz quem <span class="hl">já posta com o StoryKit</span></h2>
+    <img class="proof-img" src="./public/images/storykit/depoimento-storykit.png" alt="Depoimentos reais de clientes do StoryKit dizendo que amaram as figurinhas e acharam fácil de usar" width="920" height="1076" loading="lazy">
   </div>
 </section>
 
-<section class="wrap promise">
-  <p class="big">Pare de abrir uma tela em branco. <em>Escolha, copie e publique</em> com muito mais facilidade.</p>
-
-  <div class="trio trio-single">
-    <div class="card">
-      <div class="num">Biblioteca pronta</div>
-      <h3>+14.000 figurinhas para sua rotina</h3>
-      <p>Opções para vender, mostrar bastidores, divulgar agenda, criar conexão e compartilhar o dia a dia.</p>
-    </div>
-  </div>
-</section>
-
-<section class="marquee-section dark" aria-labelledby="marquee-title-2">
-  <div class="wrap">
-    <h2 class="section-title" id="marquee-title-2">Visual que acompanha o seu conteúdo</h2>
-    <p class="section-sub">Do Story de venda ao bastidor espontâneo, encontre referências que combinam com o seu jeito.</p>
-  </div>
-  <div class="marquee-track-wrap" aria-label="Galeria contínua de Stories em diferentes estilos">
-    <div class="marquee-track reverse">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-04.png" alt="Story de exemplo do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-06.png" alt="Story de exemplo do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/criadores-de-conteudo.jpg" alt="Conteúdo para criadores no StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-02.png" alt="Story de exemplo do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-05.png" alt="Story de exemplo do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-03.png" alt="Story de exemplo do StoryKit">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-04.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-06.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/criadores-de-conteudo.jpg" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-02.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-05.png" alt="" aria-hidden="true">
-      <img class="marquee-item" src="./public/images/storykit/story-proprio-03.png" alt="" aria-hidden="true">
-    </div>
-  </div>
-</section>
-
-<section class="wrap" style="margin:64px 0;">
-  <div class="copy-demo-layout">
-    <div>
-      <h2 class="section-title">Seu próximo Story começa pronto</h2>
-      <p class="section-sub">Um caminho simples para sair da ideia e chegar à publicação sem complicar.</p>
-      <div class="steps">
-        <div class="step">
-          <div class="circle">1</div>
-          <h3>Receba o acesso por e-mail</h3>
-          <p>Depois da confirmação, você recebe as orientações no endereço informado durante a compra.</p>
-        </div>
-        <div class="step">
-          <div class="circle">2</div>
-          <h3>Abra a biblioteca organizada</h3>
-          <p>Os elementos e recursos extras ficam reunidos para você encontrar o que precisa rapidamente.</p>
-        </div>
-        <div class="step">
-          <div class="circle">3</div>
-          <h3>Copie, ajuste e publique</h3>
-          <p>Selecione o que combina com a sua mensagem, faça os ajustes finais e compartilhe no seu ritmo.</p>
+<!-- 3 · BENEFÍCIOS -->
+<section class="sec alt">
+  <div class="wrap rv">
+    <span class="kicker">Por que funciona</span>
+    <h2>Você posta todo dia, <span class="hl">sem travar na tela em branco</span></h2>
+    <div class="benefits">
+      <div class="benefit">
+        <span class="num">01</span>
+        <div>
+          <h3>Posta em minutos</h3>
+          <p>Nada de ficar olhando para a tela em branco sem saber o que postar. Você escolhe a figurinha, copia, cola no Story e publica.</p>
         </div>
       </div>
-      <div class="btn-center"><a class="btn" href="#checkout-principal">Quero acessar o StoryKit</a></div>
-    </div>
-    <div>
-      <img class="copy-demo-image" src="./public/images/storykit/e-so-copiar02-Photoroom.png" alt="Demonstração visual de como copiar e usar os elementos do StoryKit">
-    </div>
-  </div>
-</section>
-
-<section class="wrap style-showcase" style="margin:64px 0;">
-  <h2 class="section-title">Referências para diferentes nichos</h2>
-  <p class="section-sub">Use a variedade do acervo para manter o perfil interessante e coerente com a sua comunicação.</p>
-
-  <div class="ba-strip">
-    <div class="ba-pair">
-      <div class="ba-card after"><img src="./public/images/storykit/story-proprio-01.png" alt="Story com composição visual para conteúdo de fé"><span class="tag">Fé</span></div>
-    </div>
-    <div class="ba-pair">
-      <div class="ba-card after"><img src="./public/images/storykit/story-proprio-02.png" alt="Story com composição visual para autocuidado"><span class="tag">Autocuidado</span></div>
-    </div>
-    <div class="ba-pair">
-      <div class="ba-card after"><img src="./public/images/storykit/story-proprio-03.png" alt="Story com composição visual para rotina fitness"><span class="tag">Fitness</span></div>
-    </div>
-    <div class="ba-pair">
-      <div class="ba-card after"><img src="./public/images/storykit/story-proprio-04.png" alt="Story com composição visual para gastronomia"><span class="tag">Gastronomia</span></div>
-    </div>
-    <div class="ba-pair">
-      <div class="ba-card after"><img src="./public/images/storykit/story-proprio-05.png" alt="Story com composição visual para beleza"><span class="tag">Beleza</span></div>
-    </div>
-    <div class="ba-pair">
-      <div class="ba-card after"><img src="./public/images/storykit/story-proprio-06.png" alt="Story com composição visual para criação de conteúdo"><span class="tag">Criatividade</span></div>
-    </div>
-  </div>
-
-  <div class="btn-center"><a class="btn" href="#checkout-principal">Quero deixar meus Stories mais profissionais</a></div>
-</section>
-
-<section class="bonus-band">
-  <div class="wrap">
-    <h2 class="section-title">Quatro extras para elevar seu processo</h2>
-    <p class="section-sub">Além das figurinhas, você recebe recursos práticos para personalizar e planejar sua comunicação visual.</p>
-
-    <div class="bonus-list">
-      <div class="bonus-card">
-        <div class="tagline">Bônus 1</div>
-        <h3>Fontes e tipografias exclusivas</h3>
-        <p>Pra personalizar frases nas suas próprias figurinhas e manter uma identidade só sua.</p>
-        <div class="price">Incluído no StoryKit: <b>sem custo adicional</b></div>
+      <div class="benefit">
+        <span class="num">02</span>
+        <div>
+          <h3>Cara de marca profissional</h3>
+          <p>Seus Stories ganham o visual de quem tem designer: bonito, organizado e com a identidade do seu negócio em cada postagem.</p>
+        </div>
       </div>
-      <div class="bonus-card">
-        <div class="tagline">Bônus 2</div>
-        <h3>Prompts para as 10 melhores legendas do seu nicho</h3>
-        <p>Um guia com os prompts certos pra você gerar, em segundos, legendas que combinam com seu tipo de conteúdo.</p>
-        <div class="price">Incluído no StoryKit: <b>sem custo adicional</b></div>
-      </div>
-      <div class="bonus-card">
-        <div class="tagline">Bônus 3</div>
-        <h3>Calendário de postagem sazonal</h3>
-        <p>Datas comemorativas e períodos do ano organizados, pra você planejar sem depender de lembrar sozinho.</p>
-        <div class="price">Incluído no StoryKit: <b>sem custo adicional</b></div>
-      </div>
-      <div class="bonus-card">
-        <div class="tagline">Bônus 4</div>
-        <h3>Guia de paletas de cores</h3>
-        <p>Combinações prontas pra manter consistência visual mesmo usando figurinhas de categorias diferentes.</p>
-        <div class="price">Incluído no StoryKit: <b>sem custo adicional</b></div>
+      <div class="benefit">
+        <span class="num">03</span>
+        <div>
+          <h3>Conteúdo todo dia, sem repetir</h3>
+          <p>São mais de 14 mil opções organizadas por nicho. Dá para postar todos os dias sem repetir a mesma arte.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wrap" style="margin:64px 0;">
-  <h2 class="section-title">Mais de 14.000 possibilidades para publicar</h2>
-  <p class="section-sub">De maternidade a advocacia, passando por beleza, comida, rotina e negócios: encontre opções para o seu dia a dia.</p>
-  <div class="niche-cloud">
-    <span class="niche-pill">Academia / Treino / Corrida</span>
-    <span class="niche-pill">Bom dia / Tarde / Noite</span>
-    <span class="niche-pill">Café / Chá</span>
-    <span class="niche-pill">Caixinha de Perguntas</span>
-    <span class="niche-pill">Calendário / Dias da semana</span>
-    <span class="niche-pill">Comida</span>
-    <span class="niche-pill">Confeitaria</span>
-    <span class="niche-pill">Criadora de Conteúdo</span>
-    <span class="niche-pill">Cristã / Devocional</span>
-    <span class="niche-pill">Dentista</span>
-    <span class="niche-pill">Direito / Advocacia</span>
-    <span class="niche-pill">Dona de Casa</span>
-    <span class="niche-pill">Elementos 3D</span>
-    <span class="niche-pill">Enfermagem</span>
-    <span class="niche-pill">Esteticista</span>
-    <span class="niche-pill">Férias / Praia</span>
-    <span class="niche-pill">Frases</span>
-    <span class="niche-pill">Home Office / Trabalho</span>
-    <span class="niche-pill">Lash Designer</span>
-    <span class="niche-pill">Manicure</span>
-    <span class="niche-pill">Maternidade</span>
-    <span class="niche-pill">Moda</span>
-    <span class="niche-pill">Nutricionista</span>
-    <span class="niche-pill">Rotina e Família</span>
-    <span class="niche-pill">Skin Care</span>
-    <span class="niche-pill">Terapia / Psicologia</span>
-    <span class="niche-pill">E muito mais...</span>
+<!-- 4 · TUDO QUE ESTÁ INCLUSO -->
+<section class="sec">
+  <div class="wrap rv">
+    <div class="center">
+      <span class="kicker">O que você recebe</span>
+      <h2>Tudo que está incluso <span class="hl">no StoryKit</span></h2>
+      <p class="lead">A biblioteca completa, organizada por nicho, mais 4 bônus para deixar seus Stories ainda mais profissionais.</p>
+    </div>
+
+    <div class="included-grid">
+      <img class="phones" src="./public/images/storykit/e-so-copiar02-Photoroom.png" alt="Biblioteca do StoryKit no celular, com figurinhas organizadas por categoria" width="900" height="1125" loading="lazy">
+      <div class="included-list">
+        <div class="included-item main">
+          <span class="tag">PRINCIPAL</span>
+          <div>
+            <h3>+14 mil figurinhas prontas para Stories</h3>
+            <p>Organizadas por nicho para você encontrar rápido a figurinha certa para cada produto, serviço e promoção.</p>
+          </div>
+        </div>
+        <div class="included-item">
+          <span class="tag">BÔNUS 1</span>
+          <div>
+            <h3>Fontes e tipografias exclusivas</h3>
+            <p>Para seus textos terem uma identidade própria e combinarem com a sua marca.</p>
+          </div>
+        </div>
+        <div class="included-item">
+          <span class="tag">BÔNUS 2</span>
+          <div>
+            <h3>Prompts para as 10 melhores legendas do nicho</h3>
+            <p>Ideias prontas de legenda para acompanhar suas postagens sem travar na hora de escrever.</p>
+          </div>
+        </div>
+        <div class="included-item">
+          <span class="tag">BÔNUS 3</span>
+          <div>
+            <h3>Calendário de postagem sazonal</h3>
+            <p>As datas que vendem ao longo do ano, para você planejar seus Stories com antecedência.</p>
+          </div>
+        </div>
+        <div class="included-item">
+          <span class="tag">BÔNUS 4</span>
+          <div>
+            <h3>Guia de paletas de cores</h3>
+            <p>Combinações de cores prontas para seus Stories ficarem harmônicos e profissionais.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <h3>Tem figurinha para o seu nicho</h3>
+      <p class="g-sub">Exemplos reais feitos com o StoryKit — toque para ampliar.</p>
+      <div class="g-grid">
+        <figure data-cap="Culto e fé"><img src="./public/images/storykit/story-proprio-01.png" alt="Exemplo de Story para culto e fé" width="640" height="1137" loading="lazy"><figcaption>Culto e fé</figcaption></figure>
+        <figure data-cap="Autocuidado e beleza"><img src="./public/images/storykit/story-proprio-02.png" alt="Exemplo de Story de autocuidado e beleza" width="640" height="1137" loading="lazy"><figcaption>Autocuidado</figcaption></figure>
+        <figure data-cap="Fitness e treino"><img src="./public/images/storykit/story-proprio-03.png" alt="Exemplo de Story fitness, treino pago" width="640" height="1137" loading="lazy"><figcaption>Fitness</figcaption></figure>
+        <figure data-cap="Alimentação e delivery"><img src="./public/images/storykit/story-proprio-04.png" alt="Exemplo de Story de alimentação" width="640" height="1137" loading="lazy"><figcaption>Alimentação</figcaption></figure>
+        <figure data-cap="Beleza e estética"><img src="./public/images/storykit/story-proprio-05.png" alt="Exemplo de Story de beleza e estética" width="640" height="1137" loading="lazy"><figcaption>Beleza</figcaption></figure>
+        <figure data-cap="Rotina criativa"><img src="./public/images/storykit/story-proprio-06.png" alt="Exemplo de Story de rotina criativa" width="640" height="1137" loading="lazy"><figcaption>Rotina criativa</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="wrap" style="margin:64px 0;">
-  <h2 class="section-title">Mais clareza para criar todos os dias</h2>
-  <p class="section-sub">Uma base visual pronta ajuda você a comunicar melhor sem transformar cada publicação em um projeto demorado.</p>
-  <div class="testimonial-strip">
-    <article class="routine-card"><h3>Comece com uma direção</h3><p>Tenha referências prontas para decidir o visual sem travar na primeira etapa.</p></article>
-    <article class="routine-card"><h3>Escolha conforme o momento</h3><p>Encontre elementos para divulgar, informar, vender ou simplesmente aparecer.</p></article>
-    <article class="routine-card"><h3>Ganhe tempo na rotina</h3><p>Reduza o trabalho repetitivo e concentre energia na mensagem do conteúdo.</p></article>
-    <article class="routine-card"><h3>Construa reconhecimento</h3><p>Combine recursos com o seu estilo para criar uma presença visual mais consistente.</p></article>
+<!-- 5 · COMO FUNCIONA -->
+<section class="sec alt">
+  <div class="wrap rv">
+    <span class="kicker">Como funciona</span>
+    <h2>Do pagamento ao Story publicado <span class="hl">em 3 passos</span></h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <div>
+          <h3>Recebe o acesso por e-mail</h3>
+          <p>Assim que o pagamento é confirmado, o acesso chega no seu e-mail. É imediato, sem espera.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <div>
+          <h3>Escolhe na biblioteca</h3>
+          <p>Você navega pelas figurinhas organizadas por nicho e escolhe a que combina com o que vai divulgar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div>
+          <h3>Copia e publica</h3>
+          <p>É só copiar a figurinha, colar no seu Story do Instagram e publicar. Simples assim.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="social-proof" aria-labelledby="social-proof-title">
-  <h2 class="section-title" id="social-proof-title">Quem já usou, sentiu a diferença</h2>
-  <p>Feedbacks de quem encontrou mais facilidade para criar Stories com presença.</p>
-  <img class="social-proof-image" src="./public/images/storykit/depoimento-storykit.png" alt="Depoimento de uma cliente sobre o StoryKit">
+<!-- 6 · GARANTIA -->
+<section class="sec">
+  <div class="wrap rv">
+    <div class="guarantee">
+      <img src="data:image/jpeg;base64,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" alt="Selo de garantia incondicional de 7 dias" width="220" height="220" loading="lazy">
+      <div>
+        <h2>Você tem <span class="hl">7 dias de garantia</span></h2>
+        <p>Entre, explore a biblioteca e use as figurinhas nos seus Stories. Se dentro de <strong>7 dias</strong> você sentir que o StoryKit não é para você, é só pedir o reembolso. <strong>O risco é todo nosso.</strong></p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="wrap" id="oferta">
-  <div class="offer" id="checkout-principal">
-    <h2>Uma base completa para seus próximos Stories</h2>
-    <ul class="check-list">
-      <li>+14.000 figurinhas para diferentes nichos</li>
-      <li>Escolha, copie e aplique com praticidade</li>
-      <li>Fontes e tipografias exclusivas</li>
-      <li>Prompts para as 10 melhores legendas do seu nicho</li>
-      <li>Calendário de postagem sazonal</li>
-      <li>Guia de paletas de cores</li>
-      <li>Material organizado por categorias</li>
-      <li>Recursos para diferentes nichos</li>
-      <li>7 dias de garantia</li>
-      <li>Acesso imediato</li>
-      <li>Compra única</li>
-    </ul>
+<!-- 7 · FAQ -->
+<section class="sec alt">
+  <div class="wrap center rv">
+    <span class="kicker">Perguntas frequentes</span>
+    <h2>Ainda ficou alguma dúvida?</h2>
+    <div class="faq">
+      <details>
+        <summary>Funciona no Android e no iPhone?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <p class="a">Sim. O StoryKit funciona nos dois: você copia a figurinha e cola direto no Story do Instagram, seja no Android ou no iPhone.</p>
+      </details>
+      <details>
+        <summary>Preciso saber design para usar?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <p class="a">Não. As figurinhas já vêm prontas e organizadas por nicho. Você só escolhe, copia e cola — sem programa de edição e sem precisar ser designer.</p>
+      </details>
+      <details>
+        <summary>O pagamento é único mesmo?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <p class="a">Sim, é pagamento único de R$ 37,00 — ou 5x de R$ 8,43 no cartão, se preferir parcelar. Não é assinatura e não tem mensalidade.</p>
+      </details>
+      <details>
+        <summary>Como recebo o acesso?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </summary>
+        <p class="a">Logo após a confirmação do pagamento, você recebe o acesso por e-mail e já pode começar a usar. O acesso é imediato.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
+<!-- 8 · FECHAMENTO -->
+<section class="final">
+  <div class="wrap rv">
+    <p class="hand">pronta para postar todo dia?</p>
+    <h2>Seus próximos Stories podem<br>parecer de outro nível.</h2>
     <div class="price-block">
-      <span class="old">De R$ 97,00</span>
-      <span class="installments"><small>5x de</small> <strong>R$ 8,43</strong></span>
-      <span class="cash">Ou apenas R$ 37 à vista</span>
+      <p class="price-from">De <s>R$ 97,00</s> por apenas</p>
+      <p class="price"><small>R$</small>37,00</p>
+      <p class="price-alt">ou 5x de R$ 8,43 · pagamento único</p>
     </div>
-
-    <a class="btn" href="https://pay.kiwify.com.br/DGoQc9u">Quero acessar o StoryKit</a>
+    <a class="cta" href="https://pay.kiwify.com.br/DGoQc9u" target="_blank" rel="noopener">
+      Quero minhas 14 mil figurinhas
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Pagamento único</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Acesso imediato</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia de 7 dias</span>
+    </p>
   </div>
-</section>
-
-<section class="guarantee">
-  <img class="seal" src="./public/images/storykit/selo-de-garantia-incondicional.jpeg" alt="Selo de garantia incondicional de 7 dias">
-  <h2>7 dias para conhecer o material</h2>
-  <p>Você tem 7 dias para acessar o material, conhecer o conteúdo e decidir com tranquilidade. Se não fizer sentido para você, pode solicitar reembolso dentro do prazo.</p>
-</section>
-
-<section class="author">
-  <div class="author-inner">
-    <div class="kicker">Desenvolvido pelo StoryKit</div>
-    <h2>StoryKit: praticidade com identidade</h2>
-    <p>Feito para criadoras, empreendedoras, social medias, profissionais autônomas e marcas que usam Stories para vender, informar e criar conexão.</p>
-    <p>O produto digital reúne figurinhas, elementos e materiais organizados para você comunicar o seu trabalho com mais presença, sem perder horas criando tudo do zero.</p>
-  </div>
-</section>
-
-<section class="faq">
-  <h2 class="section-title" style="margin-bottom:32px;">Dúvidas frequentes</h2>
-
-  <details class="faq-item">
-    <summary>Como eu recebo o StoryKit?</summary>
-    <p>Após a confirmação da compra, você recebe por e-mail as instruções para acessar o material digital.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Posso usar em Android e iPhone?</summary>
-    <p>Sim. Você pode usar os recursos em Android e iPhone, seguindo as orientações de acesso e aplicação.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Preciso baixar as figurinhas no meu celular?</summary>
-    <p>Não é necessário baixar tudo de uma vez. Acesse a biblioteca e salve os elementos conforme for usando.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Eu não sei nada de design, posso comprar?</summary>
-    <p>Sim. O material foi organizado para quem quer praticidade, mesmo sem experiência com design.</p>
-  </details>
-  <details class="faq-item">
-    <summary>O StoryKit é um app?</summary>
-    <p>Não. É um produto digital com uma biblioteca de figurinhas e recursos prontos para usar no seu processo de criação.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Posso usar no meu nicho?</summary>
-    <p>Sim. Há categorias para diferentes rotinas, serviços, produtos e estilos de conteúdo.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Como funciona a garantia?</summary>
-    <p>Você tem 7 dias para conhecer o material e solicitar reembolso dentro desse prazo, caso decida que ele não faz sentido para você.</p>
-  </details>
 </section>
 
 <footer>
-  <div>Copyright 2026 — StoryKit · Todos os direitos reservados</div>
-  <div><a href="./termos.html">Termos de Uso</a> · <a href="./privacidade.html">Política de Privacidade</a></div>
-  <p class="legal">O StoryKit é um produto digital independente, sem vínculo com o Instagram ou a Meta. Resultados variam conforme o contexto e a aplicação de cada pessoa.</p>
+  <div class="wrap">
+    <span class="logo">StoryKit</span>
+    <p>Modelo visual para aprovação · StoryKit © 2026</p>
+  </div>
 </footer>
 
+<!-- barra fixa de compra -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div class="p"><b>R$ 37,00</b><span>pagamento único · acesso imediato</span></div>
+  <a href="https://pay.kiwify.com.br/DGoQc9u" target="_blank" rel="noopener" tabindex="-1" id="stickyCta">Quero agora</a>
+</div>
+
+<!-- ampliar exemplos -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Exemplo ampliado">
+  <button type="button" id="lbClose" aria-label="Fechar">✕</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption class="cap" id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  // reveal on scroll
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: .12});
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // sticky buy bar: aparece depois da primeira tela, some no fechamento
+  var sticky = document.getElementById('sticky');
+  var stickyCta = document.getElementById('stickyCta');
+  var hero = document.getElementById('topo');
+  var final = document.querySelector('.final');
+  var pastHero = false, atFinal = false;
+  function updateSticky(){
+    var show = pastHero && !atFinal;
+    sticky.classList.toggle('show', show);
+    sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+    stickyCta.tabIndex = show ? 0 : -1;
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(e){ pastHero = !e[0].isIntersecting; updateSticky(); }, {threshold: .08}).observe(hero);
+    new IntersectionObserver(function(e){ atFinal = e[0].isIntersecting; updateSticky(); }, {threshold: .25}).observe(final);
+  }
+
+  // lightbox dos exemplos
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  document.querySelectorAll('[data-cap]').forEach(function(fig){
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('tabindex', '0');
+    fig.setAttribute('aria-label', 'Ampliar exemplo: ' + fig.getAttribute('data-cap'));
+    fig.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fig.click(); }
+    });
+    fig.addEventListener('click', function(){
+      var img = fig.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = fig.getAttribute('data-cap');
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.removeAttribute('src');
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+})();
+</script>
 </body>
 </html>
